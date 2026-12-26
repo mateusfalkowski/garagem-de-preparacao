@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Garagem de preparação</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <meta
+      name="claude:search"
+      content="Jogo de arrancada e preparação de carros em português. A pessoa começa com um Gol e pouco dinheiro, corre contra rivais em cinco capítulos, compra peças com indicadores de ganho e perda, acerta a injeção programável, lê logs e corre em 3D de dentro do carro. Visual de estúdio escuro. Também: simulador de arrancada, drag race, tuning, dyno, carreira."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header id="hd">
+      <div class="in">
+        <nav aria-label="Telas">
+          <button data-go="garage">Garagem</button><button data-go="ecu">Injeção</button><button data-go="career">Carreira</button
+          ><button data-go="cars">Carros</button>
+        </nav>
+        <p id="purse"><span id="chn"></span><b id="cash"></b></p>
+      </div>
+    </header>
+    <main id="garage">
+      <section id="stage" tabindex="0" aria-label="Seu carro. Arraste para girar">
+        <svg id="lines" aria-hidden="true"></svg>
+        <div id="ttl">
+          <h1 id="cname"></h1>
+          <p id="spec"></p>
+        </div>
+        <div id="noc" hidden></div>
+        <div id="tags"></div>
+        <div id="strip">
+          <div id="nums">
+            <p><b id="cv"></b><span>cv</span></p>
+            <p><b id="kg"></b><span>kgfm</span></p>
+            <p><b id="pp"></b><span>kg por cv</span></p>
+            <p><b id="et"></b><span>402 m (s)</span></p>
+          </div>
+          <div id="mid">
+            <p id="risk" aria-live="polite"></p>
+            <p class="note" id="best"></p>
+          </div>
+          <div id="pz">
+            <div id="paint" role="group" aria-label="Cor do carro"></div>
+            <div id="go1"><button id="ofin">Oficina</button><button class="go" id="race">Testar na pista</button></div>
+          </div>
+          <div id="cmp"></div>
+        </div>
+        <aside id="panel" class="ofp0" hidden>
+          <header>
+            <h2 id="shn"></h2>
+            <button id="cls">Voltar</button>
+          </header>
+          <nav id="ptabs" aria-label="Peças deste grupo"></nav>
+          <div id="flt">
+            <select id="ford" aria-label="Ordenar">
+              <option value="pr">Menor preço</option>
+              <option value="-pr">Maior preço</option>
+              <option value="cv">Mais potência</option>
+              <option value="et">Menor tempo</option></select
+            ><select id="ffit" aria-label="Filtrar">
+              <option value="">Todas</option>
+              <option value="1">Para este carro</option>
+              <option value="2">Que posso comprar</option>
+            </select>
+          </div>
+          <div id="items"></div>
+          <div id="tunp" hidden>
+            <canvas id="dyno" role="img" aria-label="Curva de potência e torque, original e preparada"></canvas
+            ><button id="pull" style="width: 100%">Puxar no dinamômetro</button>
+            <div id="parts"></div>
+            <div id="engw"><canvas id="eng" role="img" aria-label="Motor em corte com os pistões funcionando"></canvas></div>
+          </div>
+        </aside>
+        <div id="ofui" hidden>
+          <div id="ofpt" role="group" aria-label="Partes do carro"></div>
+          <div class="ofpanel">
+            <div id="ofi" aria-live="polite"></div>
+            <h3>Motor</h3>
+            <div id="ofl"></div>
+            <h3 id="ofn"></h3>
+            <ul id="ofv"></ul>
+            <button id="oft">Montar tudo</button>
+          </div>
+          <div id="ofc" role="group" aria-label="Câmera">
+            <button data-v="geral">Geral</button><button data-v="frente">Frente</button><button data-v="traseira">Traseira</button
+            ><button data-v="esquerda">Lado</button><button data-v="motor">Motor</button
+            ><button data-v="interior">Interior</button><button data-v="malas">Porta-malas</button
+            ><button data-v="pe">Andar</button>
+          </div>
+          <button id="ofout">Voltar à garagem</button>
+          <div id="ofz">
+            <button data-z="0.8" aria-label="Aproximar">+</button><button data-z="1.25" aria-label="Afastar">−</button>
+          </div>
+          <div id="ofw" hidden>
+            <p>W A S D ou setas para andar. Arraste para olhar.</p>
+            <span></span><button data-w="w" aria-label="Andar para a frente">▲</button><span></span
+            ><button data-w="a" aria-label="Andar para a esquerda">◀</button
+            ><button data-w="s" aria-label="Andar para trás">▼</button
+            ><button data-w="d" aria-label="Andar para a direita">▶</button>
+          </div>
+          <div id="ofh" hidden></div>
+        </div>
+      </section>
+    </main>
+    <main id="career" hidden>
+      <div class="in pg">
+        <h1>Carreira</h1>
+        <p class="lead2" id="clead"></p>
+        <div id="chl" role="group" aria-label="Capítulos"></div>
+        <div id="chs"></div>
+      </div>
+    </main>
+    <main id="cars" hidden>
+      <div class="in pg">
+        <h1>Carros</h1>
+        <p class="lead2" id="glead"></p>
+        <div class="cg" id="cgs"></div>
+        <div class="acts" style="margin-top: 26px">
+          <button id="mode"></button><button id="dic" hidden>Voltar a mostrar dicas</button
+          ><label id="glb">Trocar o modelo 3D deste carro<input type="file" id="glbf" accept=".glb" /></label
+          ><button id="reset">Recomeçar a carreira</button>
+        </div>
+        <p class="note" id="mnote" style="margin-top: 8px"></p>
+        <p class="note" style="margin-top: 14px">
+          Modelos 3D:
+          <a
+            style="color: inherit"
+            href="https://sketchfab.com/3d-models/1999-volkswagen-gol-2000-gti-g2-be772162e96746d0a4470e52dc7fbb1d"
+            >Gol GTi, por Ezo (CC BY-NC)</a
+          >,
+          <a style="color: inherit" href="https://sketchfab.com/3d-models/80s90s-chevrolet-opala-9a54b1a9aa9a4b7b92a2b35dda15297c"
+            >Opala, por coptrum (CC BY)</a
+          >
+          e
+          <a
+            style="color: inherit"
+            href="https://sketchfab.com/3d-models/nissan-gtr-r34-skyline-gt-r-skyline-5eed440cfd094c5a8fdc9929eb43ab02"
+            >Skyline, por Pooya_dh (CC BY)</a
+          >, com cores, recortes e arquivos adaptados. Jogo pessoal, sem ligação com as marcas citadas.
+        </p>
+      </div>
+    </main>
+    <main id="ecu" hidden>
+      <div class="dev">
+        <canvas id="led" aria-hidden="true"></canvas>
+        <nav id="tabs" aria-label="Telas da injeção"></nav>
+        <div class="scr">
+          <section id="t-dash" hidden>
+            <canvas id="dash" role="img" aria-label="Painel ao vivo do motor"></canvas
+            ><button id="blip">Segure para acelerar</button>
+          </section>
+          <section id="t-mapa">
+            <h2 id="mt"></h2>
+            <p class="lead" id="ml"></p>
+            <div class="scroll"><table class="map" id="map" tabindex="0"></table></div>
+            <div class="tool" id="tool"></div>
+            <div class="two" id="mopt"></div>
+          </section>
+          <section id="t-larg" hidden>
+            <p class="lead" id="lock">Os controles apagados dependem de uma injeção melhor, vendida na garagem.</p>
+            <div class="two" id="plarg"></div>
+          </section>
+          <section id="t-prot" hidden><div class="two" id="pprot"></div></section>
+          <section id="t-log" hidden>
+            <div class="tool" style="margin: 0">
+              <select id="lsel" aria-label="Log aberto"></select
+              ><select id="lcmp" aria-label="Comparar com"></select>
+            </div>
+            <div id="lbody">
+              <div class="chips" id="chips"></div>
+              <canvas id="plot" tabindex="0" role="img" aria-label="Gráfico do log. Use as setas para mover o cursor"></canvas>
+              <div class="tool" style="margin-bottom: 0">
+                <button id="zin">Aproximar</button><button id="zout">Afastar</button><button id="csv">Copiar CSV</button
+                ><button id="ldel">Apagar log</button>
+              </div>
+              <div class="dg">
+                <h2>O que o log mostra</h2>
+                <ul id="diag"></ul>
+                <div class="tool">
+                  <button class="go" id="fixf">Corrigir combustível pelo log</button
+                  ><button id="fixi">Tirar ponto onde detonou</button>
+                </div>
+              </div>
+            </div>
+            <p class="lead" id="lempty">Nenhum log ainda. Puxe no dinamômetro ou corra na pista e a gravação aparece aqui.</p>
+          </section>
+        </div>
+        <div class="bot">
+          <div>
+            <p id="esub"></p>
+            <p id="msg" aria-live="polite"></p>
+          </div>
+          <div class="acts">
+            <button id="etune">Acerto pronto</button><button id="edyno">Dinamômetro</button
+            ><button class="go" id="erace">Testar na pista</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <main id="track" hidden>
+      <div id="w3"></div>
+      <div id="ldg" hidden>Preparando a pista</div>
+      <canvas id="view" role="img" aria-label="Pista vista de dentro do carro"></canvas>
+      <div class="bar">
+        <button id="back">Voltar à garagem</button>
+        <div><span id="fps"></span><button id="graf"></button><button id="camb">Câmera</button><button id="auto"></button></div>
+      </div>
+      <div class="ped">
+        <button id="shift">Largar</button><button id="nos" hidden>Nitro</button><button class="go" id="gas">Acelerar</button>
+      </div>
+      <div id="slip" hidden></div>
+    </main>
+    <script src="data.js"></script>
+    <script src="lib/three.min.js"></script>
+    <script src="lib/GLTFLoader.js"></script>
+    <script src="oficina/partes.js"></script>
+    <script src="world.js"></script>
+    <script src="oficina/camera.js"></script>
+    <script src="oficina/motor.js"></script>
+    <script src="oficina/desmonte.js"></script>
+    <script src="oficina/oficina.js"></script>
+    <script src="jogo.js"></script>
+  </body>
+</html>
